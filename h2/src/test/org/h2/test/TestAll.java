@@ -89,28 +89,7 @@ import org.h2.test.db.TestTwoPhaseCommit;
 import org.h2.test.db.TestView;
 import org.h2.test.db.TestViewAlterTable;
 import org.h2.test.db.TestViewDropView;
-import org.h2.test.jdbc.TestBatchUpdates;
-import org.h2.test.jdbc.TestCachedQueryResults;
-import org.h2.test.jdbc.TestCallableStatement;
-import org.h2.test.jdbc.TestCancel;
-import org.h2.test.jdbc.TestConcurrentConnectionUsage;
-import org.h2.test.jdbc.TestConnection;
-import org.h2.test.jdbc.TestDatabaseEventListener;
-import org.h2.test.jdbc.TestDriver;
-import org.h2.test.jdbc.TestGetGeneratedKeys;
-import org.h2.test.jdbc.TestJavaObjectSerializer;
-import org.h2.test.jdbc.TestLobApi;
-import org.h2.test.jdbc.TestManyJdbcObjects;
-import org.h2.test.jdbc.TestMetaData;
-import org.h2.test.jdbc.TestNativeSQL;
-import org.h2.test.jdbc.TestPreparedStatement;
-import org.h2.test.jdbc.TestResultSet;
-import org.h2.test.jdbc.TestSQLXML;
-import org.h2.test.jdbc.TestStatement;
-import org.h2.test.jdbc.TestTransactionIsolation;
-import org.h2.test.jdbc.TestUpdatableResultSet;
-import org.h2.test.jdbc.TestUrlJavaObjectSerializer;
-import org.h2.test.jdbc.TestZloty;
+import org.h2.test.jdbc.*;
 import org.h2.test.jdbcx.TestConnectionPool;
 import org.h2.test.jdbcx.TestDataSource;
 import org.h2.test.jdbcx.TestXA;
@@ -130,25 +109,7 @@ import org.h2.test.server.TestInit;
 import org.h2.test.server.TestJakartaWeb;
 import org.h2.test.server.TestNestedLoop;
 import org.h2.test.server.TestWeb;
-import org.h2.test.store.TestCacheConcurrentLIRS;
-import org.h2.test.store.TestCacheLIRS;
-import org.h2.test.store.TestCacheLongKeyLIRS;
-import org.h2.test.store.TestDataUtils;
-import org.h2.test.store.TestDefrag;
-import org.h2.test.store.TestFreeSpace;
-import org.h2.test.store.TestKillProcessWhileWriting;
-import org.h2.test.store.TestMVRTree;
-import org.h2.test.store.TestMVStore;
-import org.h2.test.store.TestMVStoreBenchmark;
-import org.h2.test.store.TestMVStoreConcurrent;
-import org.h2.test.store.TestMVStoreStopCompact;
-import org.h2.test.store.TestMVStoreTool;
-import org.h2.test.store.TestMVTableEngine;
-import org.h2.test.store.TestObjectDataType;
-import org.h2.test.store.TestRandomMapOps;
-import org.h2.test.store.TestSpinLock;
-import org.h2.test.store.TestStreamStore;
-import org.h2.test.store.TestTransactionStore;
+import org.h2.test.store.*;
 import org.h2.test.synth.TestBtreeIndex;
 import org.h2.test.synth.TestConcurrentUpdate;
 import org.h2.test.synth.TestCrashAPI;
@@ -709,6 +670,10 @@ kill -9 `jps -l | grep "org.h2.test." | cut -d " " -f 1`
         beforeTest();
         try {
             // db
+            if (vmlens) {
+                addTest(new TestConnectionVMLens());
+                return;
+            }
             addTest(new TestScript());
             addTest(new TestAlter());
             addTest(new TestAlterSchemaRename());
@@ -723,9 +688,7 @@ kill -9 `jps -l | grep "org.h2.test." | cut -d " " -f 1`
             addTest(new TestCompatibilitySQLServer());
             addTest(new TestCsv());
             addTest(new TestDeadlock());
-            if (vmlens) {
-                return;
-            }
+
             addTest(new TestDuplicateKeyUpdate());
             addTest(new TestEncryptedDb());
             addTest(new TestExclusive());

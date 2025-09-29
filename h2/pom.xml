@@ -49,6 +49,7 @@
     <jakarta.servlet.version>5.0.0</jakarta.servlet.version>
     <slf4j.version>2.0.7</slf4j.version>
     <nashorn.version>15.4</nashorn.version>
+    <vmlens.version>1.2.16</vmlens.version>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
   </properties>
 
@@ -138,6 +139,12 @@
     <dependency>
       <groupId>org.ow2.asm</groupId>
       <artifactId>asm</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>com.vmlens</groupId>
+      <artifactId>api</artifactId>
+      <version>${vmlens.version}</version>
       <scope>test</scope>
     </dependency>
     <!-- END TEST DEPENDENCIES !-->
@@ -284,11 +291,28 @@
         <version>2.22.2</version>
         <configuration>
           <includes>
-            <include>TestAllJunit.java</include>
+            <include>None.java</include>
           </includes>
         </configuration>
       </plugin>
-
+      <plugin>
+        <groupId>com.vmlens</groupId>
+        <artifactId>vmlens-maven-plugin</artifactId>
+        <version>${vmlens.version}</version>
+        <executions>
+          <execution>
+            <id>test</id>
+            <goals>
+              <goal>test</goal>
+            </goals>
+          </execution>
+        </executions>
+        <configuration>
+          <includes>
+            <include>TestVmlens.java</include>
+          </includes>
+        </configuration>
+      </plugin>
     </plugins>
   </build>
 
