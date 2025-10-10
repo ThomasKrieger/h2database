@@ -669,11 +669,12 @@ kill -9 `jps -l | grep "org.h2.test." | cut -d " " -f 1`
                 " (" + Utils.getMemoryUsed() + " KB used)");
         beforeTest();
         try {
-            // db
             if (vmlens) {
                 addTest(new TestConnectionVMLens());
+                addTest(new TestTransactionStoreVMLens());
                 return;
             }
+            // db
             addTest(new TestScript());
             addTest(new TestAlter());
             addTest(new TestAlterSchemaRename());

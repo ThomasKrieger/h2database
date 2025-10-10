@@ -20,6 +20,7 @@ public class TestConnectionVMLens extends TestDb  {
 
     private void testCloseAndCreate() throws SQLException, InterruptedException {
         try (AllInterleavings allInterleavings = new AllInterleavingsBuilder()
+                .withMaximumAlternatingOrders(10)
                 .build("testJdbcConnectionVMLens.testCloseAndCreate")) {
             while (allInterleavings.hasNext()) {
                 final Connection conn = getConnection(getTestName());
@@ -44,7 +45,9 @@ public class TestConnectionVMLens extends TestDb  {
     }
 
     private void testSetSavepoint() throws SQLException, InterruptedException {
-        try (AllInterleavings allInterleavings = new AllInterleavings("testJdbcConnectionVMLens.testSetSavepoint")) {
+        try (AllInterleavings allInterleavings = new AllInterleavingsBuilder()
+                .withMaximumAlternatingOrders(10)
+                .build("testJdbcConnectionVMLens.testSetSavepoint")) {
             while (allInterleavings.hasNext()) {
                 final Connection conn = getConnection(getTestName());
                 Thread first = new Thread() {
